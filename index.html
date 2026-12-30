@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIN checker: see what a CIN or LLPIN means</title>
+  <meta name="description" content="Paste a list of Indian CINs and LLPINs. See which are valid, what is wrong with the rest, and the state, year, listing and company type of each.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#063B40">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#input">Skip to the input box</a>
+
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><span aria-hidden="true"></span>CIN checker</p>
+      <a href="#guide">How to read a CIN</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="desk">
+      <div class="wrap">
+        <div class="pitch">
+          <h1>Paste CINs and LLPINs. See what each one means.</h1>
+          <p>Find typing mistakes, and read the state, year, listing and company type straight from the number.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="label-row">
+            <label for="input">Your numbers, one per line</label>
+            <span id="line-count"></span>
+          </div>
+          <textarea id="input" rows="7" spellcheck="false" autocomplete="off" autocapitalize="characters"
+            placeholder="L17110MH1973PLC019786&#10;AAA-1234" aria-describedby="message privacy"></textarea>
+          <p id="message" role="alert"></p>
+          <div class="actions">
+            <button type="submit" class="primary">Check numbers</button>
+            <button type="button" id="sample">Try an example list</button>
+            <button type="button" id="clear" hidden>Clear</button>
+          </div>
+          <p id="privacy">Your list stays in this browser. Nothing is uploaded.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="results" class="wrap" tabindex="-1" aria-labelledby="summary" hidden>
+      <div class="results-head">
+        <h2 id="summary" aria-live="polite"></h2>
+        <div class="tools">
+          <button type="button" id="copy">Copy for Excel</button>
+          <button type="button" id="download">Download CSV</button>
+        </div>
+      </div>
+      <p id="summary-note"></p>
+      <div id="filters" role="group" aria-label="Show"></div>
+      <table role="table">
+        <caption class="sr">Checked numbers</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Number</th>
+            <th role="columnheader" scope="col" data-part="type">Type</th>
+            <th role="columnheader" scope="col" data-part="listing">Listing</th>
+            <th role="columnheader" scope="col" data-part="state">State</th>
+            <th role="columnheader" scope="col" data-part="year">Incorporated</th>
+          </tr>
+        </thead>
+        <tbody id="rows" role="rowgroup"></tbody>
+      </table>
+      <button type="button" id="more" hidden></button>
+      <p class="caveat">“Valid” means the number follows the official pattern. It does not prove the company exists or is active today. Confirm that in the MCA records.</p>
+    </section>
+
+    <section id="guide" class="wrap">
+      <h2>How to read a CIN</h2>
+      <p>A CIN has 21 characters in six parts. This one belongs to Reliance Industries.</p>
+      <ol class="anatomy">
+        <li data-part="listing"><b>L</b><strong>Listing</strong><span>L is listed on a stock exchange. U is unlisted.</span></li>
+        <li data-part="industry"><b>17110</b><strong>Industry</strong><span>The activity recorded at registration. It may be out of date.</span></li>
+        <li data-part="state"><b>MH</b><strong>State</strong><span>Maharashtra, where the company is registered.</span></li>
+        <li data-part="year"><b>1973</b><strong>Year</strong><span>The year it was incorporated.</span></li>
+        <li data-part="type"><b>PLC</b><strong>Type</strong><span>Public limited company.</span></li>
+        <li data-part="number"><b>019786</b><strong>Registration number</strong><span>Given by the Registrar of Companies.</span></li>
+      </ol>
+      <p>An LLPIN, such as AAA-1234, is 3 letters and 4 digits. It identifies an LLP, but the number does not contain a state or a year.</p>
+      <div class="lists">
+        <details><summary>All company type codes</summary><dl id="type-codes"></dl></details>
+        <details><summary>All state codes</summary><dl id="state-codes"></dl></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Take-home project for FileSure. Not an official FileSure or MCA page.</div></footer>
+  <noscript><p class="wrap">This checker runs in your browser and needs JavaScript turned on.</p></noscript>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
